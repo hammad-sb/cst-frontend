@@ -41,20 +41,30 @@ export default function Sidebar() {
           </Link>
           <div className="flex flex-col gap-3">
             {topLinks.map(({ href, label, icon: Icon }) => (
-              <Tooltip key={href} content={label} placement="right">
-                <Link href={href} className={linkClass(href)}>
-                  <Icon className="h-4 w-4" />
-                </Link>
+              <Tooltip key={href}>
+                <Tooltip.Trigger>
+                  <Link href={href} className={linkClass(href)}>
+                    <Icon className="h-4 w-4" />
+                  </Link>
+                </Tooltip.Trigger>
+                <Tooltip.Content placement="right">
+                  {label}
+                </Tooltip.Content>
               </Tooltip>
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-3">
           {bottomLinks.map(({ href, label, icon: Icon }) => (
-            <Tooltip key={href} content={label} placement="right">
-              <Link href={href} className={linkClass(href)}>
-                <Icon className="h-4 w-4" />
-              </Link>
+            <Tooltip key={href}>
+              <Tooltip.Trigger>
+                <Link href={href} className={linkClass(href)}>
+                  <Icon className="h-4 w-4" />
+                </Link>
+              </Tooltip.Trigger>
+              <Tooltip.Content placement="right">
+                {label}
+              </Tooltip.Content>
             </Tooltip>
           ))}
         </div>

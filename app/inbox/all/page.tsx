@@ -21,8 +21,8 @@ export default function AllInboxPage() {
 
   return (
     <AppShell>
-      <div className="flex h-[calc(100dvh-56px)] overflow-hidden md:h-[100dvh]">
-        <div className={`${mobileView === "chat" ? "hidden md:flex" : "flex"} h-full w-full md:w-[280px] lg:w-conversation`}>
+      <div className="flex h-[calc(100dvh-56px)] overflow-hidden md:h-dvh">
+        <div className={`${mobileView === "chat" ? "hidden md:flex" : "flex"} h-full w-full md:w-details lg:w-conversation`}>
           <ConversationList
             conversations={conversations}
             selectedId={selectedId}
@@ -45,8 +45,8 @@ export default function AllInboxPage() {
           <DetailsPanel className="hidden lg:block" />
         </div>
       </div>
-      <Drawer isOpen={showDetails} onOpenChange={setShowDetails} placement="right">
-        <DrawerContent className="bg-panel">
+      <Drawer isOpen={showDetails} onOpenChange={setShowDetails}>
+        <DrawerContent placement="right" className="bg-panel">
           <DrawerHeader className="border-b border-border text-sm text-primaryText">Details</DrawerHeader>
           <DrawerBody className="p-0">
             <DetailsPanel />

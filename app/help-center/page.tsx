@@ -19,19 +19,18 @@ export default function HelpCenterPage() {
       <div className="flex min-h-screen items-center justify-center px-6">
         <div className="w-full max-w-xl">
           <h1 className="mb-3 text-base font-medium text-primaryText">How can help you?</h1>
-          <Input
-            aria-label="Search help center"
-            value={query}
-            onValueChange={setQuery}
-            placeholder="Search"
-            startContent={<Search className="h-4 w-4 text-mutedText" />}
-            variant="flat"
-            size="lg"
-            radius="lg"
-            classNames={{
-              inputWrapper: "bg-card"
-            }}
-          />
+          <div className="relative flex items-center">
+            <span className="absolute left-3 z-10">
+              <Search className="h-4 w-4 text-mutedText" />
+            </span>
+            <Input
+              aria-label="Search help center"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search"
+              className="w-full bg-card h-12 rounded-lg pl-10 px-4 focus:ring-2 focus:ring-accentBlue outline-none text-primaryText"
+            />
+          </div>
           <div className="mt-4">
             {results.map((item) => (
               <Link

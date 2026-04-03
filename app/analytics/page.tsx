@@ -4,7 +4,8 @@ import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
-  DropdownTrigger
+  DropdownTrigger,
+  DropdownPopover
 } from "@heroui/react"
 import { useState } from "react"
 import AppShell from "@/components/layout/AppShell"
@@ -23,7 +24,7 @@ export default function AnalyticsPage() {
       <div className="min-h-screen">
         <div className="flex items-center justify-between border-b border-border px-6 py-3">
           <h1 className="text-sm font-medium text-primaryText">Analytics</h1>
-          <Dropdown placement="bottom-end">
+          <Dropdown>
             <DropdownTrigger>
               <button className="focus-ring flex items-center gap-2 text-[14px] font-medium text-primaryText">
                 <span>{range}</span>
@@ -33,23 +34,23 @@ export default function AnalyticsPage() {
                 </span>
               </button>
             </DropdownTrigger>
-            <DropdownMenu
-              aria-label="Date range"
-              className="min-w-28 rounded-lg border border-border bg-panel p-1"
-              itemClasses={{
-                base: "rounded-lg px-3 py-2 text-sm text-primaryText data-[hover=true]:bg-hover"
-              }}
-              onAction={(key) => setRange(String(key))}
-            >
-              {dateRanges.map((item) => (
-                <DropdownItem key={item}>{item}</DropdownItem>
-              ))}
-            </DropdownMenu>
+            <DropdownPopover placement="bottom end">
+              <DropdownMenu
+                aria-label="Date range"
+                className="min-w-28 bg-panel border-border"
+                onAction={(key) => setRange(String(key))}
+              >
+                <DropdownItem id="7 Day" className="rounded-lg px-3 py-2 text-sm text-primaryText data-[hover=true]:bg-hover">7 Day</DropdownItem>
+                <DropdownItem id="14 Day" className="rounded-lg px-3 py-2 text-sm text-primaryText data-[hover=true]:bg-hover">14 Day</DropdownItem>
+                <DropdownItem id="28 Day" className="rounded-lg px-3 py-2 text-sm text-primaryText data-[hover=true]:bg-hover">28 Day</DropdownItem>
+                <DropdownItem id="90 Day" className="rounded-lg px-3 py-2 text-sm text-primaryText data-[hover=true]:bg-hover">90 Day</DropdownItem>
+              </DropdownMenu>
+            </DropdownPopover>
           </Dropdown>
         </div>
         <StatsBar />
         <AnalyticsChart />
-        <AgentTable />
+        {/* <AgentTable /> */}
       </div>
     </AppShell>
   )

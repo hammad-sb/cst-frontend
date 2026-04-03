@@ -74,12 +74,7 @@ export default function DetailsPanel({
             <Input
               aria-label="Data value"
               defaultValue="500"
-              size="sm"
-              variant="bordered"
-              className="w-20"
-              classNames={{
-                inputWrapper: "h-8 min-h-8 rounded-full border-border bg-card data-[hover=true]:border-border"
-              }}
+              className="w-20 h-8 min-h-8 rounded-full border border-border bg-card data-[hover=true]:border-border px-3 text-sm focus-within:ring-2 focus-within:ring-accentBlue outline-none text-primaryText"
             />
           </div>
           <div className="flex items-center justify-between gap-3 py-1">
@@ -87,50 +82,47 @@ export default function DetailsPanel({
             <Switch
               aria-label="Data toggle"
               defaultSelected
-              size="sm"
-              classNames={{
-                base: "inline-flex flex-row-reverse items-center",
-                wrapper:
-                  "h-6 w-10 min-w-10 bg-card border border-border px-0.5 group-data-[selected=true]:bg-accentBlue group-data-[selected=true]:border-accentBlue",
-                thumb: "h-4 w-4 bg-white shadow-none group-data-[selected=true]:ml-4",
-                hiddenInput: "focus-visible:outline-none"
-              }}
             />
           </div>
         </section>
         <section className="border-b border-border py-5">
-          <Accordion variant="light" defaultExpandedKeys={[]} className="px-0">
-            <AccordionItem
+          <Accordion defaultExpandedKeys={[]} className="px-0">
+            <Accordion.Item
               key="analysis"
               aria-label="Analysis"
-              title={<span className="text-sm text-primaryText">Analysis</span>}
-              indicator={<ChevronDown className="h-4 w-4 text-mutedText" />}
-              classNames={{
-                base: "px-0",
-                trigger: "px-0 py-0",
-                content: "pt-4 pb-0"
-              }}
             >
+              <Accordion.Heading>
+                <Accordion.Trigger className="px-0 py-0 flex w-full items-center justify-between focus-visible:outline-none">
+                  <span className="text-sm text-primaryText">Analysis</span>
+                  <Accordion.Indicator>
+                    <ChevronDown className="h-4 w-4 text-mutedText" />
+                  </Accordion.Indicator>
+                </Accordion.Trigger>
+              </Accordion.Heading>
+              <Accordion.Panel className="pt-4 pb-0">
               <div className="space-y-2">
                 <DetailRow label="Refund" value="%22" />
                 <DetailRow label="Dispute" value="%15" />
               </div>
-            </AccordionItem>
+              </Accordion.Panel>
+            </Accordion.Item>
           </Accordion>
         </section>
         <section className="py-5">
-          <Accordion variant="light" defaultExpandedKeys={["delete"]} className="px-0">
-            <AccordionItem
+          <Accordion defaultExpandedKeys={["delete"]} className="px-0">
+            <Accordion.Item
               key="delete"
               aria-label="Delete"
-              title={<span className="text-sm text-primaryText">Delete</span>}
-              indicator={<ChevronDown className="h-4 w-4 text-mutedText" />}
-              classNames={{
-                base: "px-0",
-                trigger: "px-0 py-0",
-                content: "pt-4 pb-0"
-              }}
             >
+              <Accordion.Heading>
+                <Accordion.Trigger className="px-0 py-0 flex w-full items-center justify-between focus-visible:outline-none">
+                  <span className="text-sm text-primaryText">Delete</span>
+                  <Accordion.Indicator>
+                    <ChevronDown className="h-4 w-4 text-mutedText" />
+                  </Accordion.Indicator>
+                </Accordion.Trigger>
+              </Accordion.Heading>
+              <Accordion.Panel className="pt-4 pb-0">
               <p className="text-sm leading-6 text-mutedText">
                 This customer has 1 transaction in Stripe and cannot be permanently deleted. You can only archive.
               </p>
@@ -144,7 +136,8 @@ export default function DetailsPanel({
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </AccordionItem>
+              </Accordion.Panel>
+            </Accordion.Item>
           </Accordion>
         </section>
       </div>

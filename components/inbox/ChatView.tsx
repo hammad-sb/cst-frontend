@@ -48,13 +48,13 @@ export default function ChatView({
         </div>
         <div className="flex items-center gap-2">
           {[(primaryActionIcon === "umbrella" ? Umbrella : Bell), MoreVertical].map((Icon, index) => (
-            <Button key={index} isIconOnly variant="light" className="h-9 min-w-9 text-mutedText hover:bg-transparent hover:text-primaryText">
+            <Button key={index} isIconOnly variant="ghost" className="border-none h-9 min-w-9 text-mutedText hover:bg-transparent hover:text-primaryText">
               <Icon className="h-4 w-4" />
             </Button>
           ))}
           {onShowDetails ? (
             <Button
-              variant="bordered"
+              variant="outline"
               size="sm"
               className="border-border bg-card text-primaryText hover:bg-hover lg:hidden"
               onPress={onShowDetails}
@@ -63,7 +63,7 @@ export default function ChatView({
             </Button>
           ) : null}
           {onClose || showCloseButton ? (
-            <Button variant="bordered" size="sm" className="border-border bg-card text-primaryText hover:bg-card" onPress={onClose}>
+            <Button variant="outline" size="sm" className="border-border bg-card text-primaryText hover:bg-card" onPress={onClose}>
               Close
             </Button>
           ) : null}
@@ -88,7 +88,7 @@ export default function ChatView({
                     }`}
                   >
                     {message.type === "image" ? (
-                      <div className="h-32 w-48 rounded-lg bg-gradient-to-br from-slate-700 via-slate-600 to-slate-800" />
+                      <div className="h-32 w-48 rounded-lg bg-linear-to-br from-slate-700 via-slate-600 to-slate-800" />
                     ) : (
                       message.text
                     )}
@@ -108,21 +108,26 @@ export default function ChatView({
             onChange={(event) => setReply(event.target.value)}
             placeholder="How can we help this customer?"
             rows={3}
-            className="min-h-[74px] w-full resize-none rounded-t-lg bg-transparent px-4 py-3 text-sm text-primaryText outline-none placeholder:text-mutedText"
+            className="min-h-[74px] w-full resize-none rounded-t-lg bg-transparent px-4 py-3 text-sm text-primaryText outline-hidden placeholder:text-mutedText"
           />
           <div className="flex items-center justify-between gap-4 px-2 pb-2">
             <div className="flex items-center gap-1">
               {[{ icon: Smile, label: "Emoji" }, { icon: Paperclip, label: "Attach" }, { icon: Link2, label: "Link" }].map(
                 ({ icon: Icon, label }) => (
-                  <Tooltip key={label} content={label}>
-                    <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-hover hover:text-primaryText">
-                      <Icon className="h-4 w-4" />
-                    </Button>
+                  <Tooltip key={label}>
+                    <Tooltip.Trigger>
+                      <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-hover hover:text-primaryText">
+                        <Icon className="h-4 w-4" />
+                      </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content>
+                      {label}
+                    </Tooltip.Content>
                   </Tooltip>
                 )
               )}
             </div>
-            <Button variant="light" className="h-8 min-w-0 px-3 text-sm text-primaryText hover:bg-transparent" onPress={() => setReply("")}>
+            <Button variant="ghost" className="border-none h-8 min-w-0 px-3 text-sm text-primaryText hover:bg-transparent" onPress={() => setReply("")}>
               Send
             </Button>
           </div>

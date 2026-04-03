@@ -18,9 +18,7 @@ export default function InboxPage() {
               We&apos;ll fetch new messages and keep conversations updated automatically.
             </p>
             <Button
-              color="primary"
-              radius="full"
-              className="mt-5 h-8 min-w-0 bg-accentBlue px-5 text-sm font-medium text-white shadow-none"
+              className="mt-5 rounded-full h-8 min-w-0 bg-accentBlue px-5 text-sm font-medium text-white transition-opacity duration-150 hover:opacity-90"
             >
               Start
             </Button>
@@ -35,7 +33,7 @@ export default function InboxPage() {
             <p className="mt-2 text-sm leading-6 text-mutedText">
               We&apos;ll fetch new messages and keep conversations updated automatically.
             </p>
-            <Button color="primary" radius="full" className="mt-5 h-8 min-w-0 px-5 text-sm">
+            <Button className="mt-5 rounded-full h-8 min-w-0 bg-accentBlue text-white px-5 text-sm">
               Start
             </Button>
           </div>

@@ -5,6 +5,7 @@ import {
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
+  DropdownPopover,
   Button
 } from "@heroui/react"
 import StatusBadge, { statusLabel } from "@/components/shared/StatusBadge"
@@ -19,34 +20,54 @@ interface StatusMenuProps {
 
 export default function StatusMenu({ status, onChange }: StatusMenuProps) {
   return (
-    <Dropdown placement="bottom-start">
+    <Dropdown>
       <DropdownTrigger>
         <Button
           isIconOnly
-          variant="light"
-          radius="full"
-          className="h-6 min-w-6 rounded-full bg-transparent p-0 text-primaryText hover:bg-transparent focus-visible:ring-2 focus-visible:ring-accentBlue"
+          variant="ghost"
+        className="h-6 min-w-6 border-none rounded-full bg-transparent p-0 text-primaryText hover:bg-transparent focus-visible:ring-2 focus-visible:ring-accentBlue"
         >
           <StatusBadge status={status} />
         </Button>
       </DropdownTrigger>
-      <DropdownMenu
-        aria-label="Status options"
-        className="min-w-40 rounded-lg border border-border bg-panel p-2"
-        itemClasses={{
-          base: "rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover"
-        }}
-        onAction={(key) => onChange(key as Status)}
-      >
-        {statuses.map((item) => (
-          <DropdownItem key={item} textValue={statusLabel(item)} className="text-primaryText">
+      <DropdownPopover placement="bottom start">
+        <DropdownMenu
+          aria-label="Status options"
+          className="min-w-40 bg-panel border-border"
+          onAction={(key) => onChange(key as Status)}
+        >
+          <DropdownItem id="review" textValue="In Review" className="text-primaryText rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover">
             <div className="flex items-center gap-3">
-              <StatusBadge status={item} />
-              <span className="text-sm text-primaryText">{statusLabel(item)}</span>
+              <StatusBadge status="review" />
+              <span className="text-sm text-primaryText">In Review</span>
             </div>
           </DropdownItem>
-        ))}
-      </DropdownMenu>
+          <DropdownItem id="planned" textValue="Planned" className="text-primaryText rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover">
+            <div className="flex items-center gap-3">
+              <StatusBadge status="planned" />
+              <span className="text-sm text-primaryText">Planned</span>
+            </div>
+          </DropdownItem>
+          <DropdownItem id="in_progress" textValue="In Progress" className="text-primaryText rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover">
+            <div className="flex items-center gap-3">
+              <StatusBadge status="in_progress" />
+              <span className="text-sm text-primaryText">In Progress</span>
+            </div>
+          </DropdownItem>
+          <DropdownItem id="done" textValue="Done" className="text-primaryText rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover">
+            <div className="flex items-center gap-3">
+              <StatusBadge status="done" />
+              <span className="text-sm text-primaryText">Done</span>
+            </div>
+          </DropdownItem>
+          <DropdownItem id="closed" textValue="Closed" className="text-primaryText rounded-lg px-2 py-2 data-[hover=true]:bg-hover data-[focus-visible=true]:bg-hover">
+            <div className="flex items-center gap-3">
+              <StatusBadge status="closed" />
+              <span className="text-sm text-primaryText">Closed</span>
+            </div>
+          </DropdownItem>
+        </DropdownMenu>
+      </DropdownPopover>
     </Dropdown>
   )
 }

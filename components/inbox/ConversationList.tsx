@@ -59,10 +59,10 @@ export default function ConversationList({
               </button>
             </div>
             <div className="flex items-center gap-1">
-              <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
+              <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
                 <Search className="h-4 w-4" />
               </Button>
-              <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
+              <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
                 <ChevronDown className="h-3.5 w-3.5" />
               </Button>
             </div>
@@ -70,7 +70,7 @@ export default function ConversationList({
         ) : (
           <div className="flex items-center justify-between">
             <h1 className="text-base font-medium text-primaryText">Case</h1>
-            <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
+            <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
               <Search className="h-4 w-4" />
             </Button>
           </div>
@@ -91,7 +91,7 @@ export default function ConversationList({
               <div className="mt-0.5 flex items-center gap-2">
                 <span className={`h-2 w-2 rounded-full ${conversation.unread ? "bg-accentBlue" : "bg-transparent"}`} />
                 <div
-                  className="h-8 w-8 flex-shrink-0 rounded-full"
+                  className="h-8 w-8 shrink-0 rounded-full"
                   style={{ background: gradients[conversation.name] }}
                 />
               </div>

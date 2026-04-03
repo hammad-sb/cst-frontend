@@ -1,6 +1,57 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-base: #080b14;
+  --color-panel: #0d1117;
+  --color-card: #111827;
+  --color-hover: #1a2035;
+  --color-active: #1e2a42;
+  --color-border: #1f2937;
+  --color-primaryText: #e2e8f0;
+  --color-mutedText: #6b7280;
+  --color-accentBlue: #2563eb;
+  --color-accentBlueLight: #3b82f6;
+  --color-statusReview: #7c3aed;
+  --color-statusPlanned: #3b82f6;
+  --color-statusProgress: #f59e0b;
+  --color-statusDone: #22c55e;
+  --color-statusClosed: #6b7280;
+  --color-badgePositiveBg: #14532d;
+  --color-badgePositiveText: #22c55e;
+  --color-badgeNegativeBg: #7f1d1d;
+  --color-badgeNegativeText: #ef4444;
+
+  --width-sidebar: 56px;
+  --width-expandedMenu: 200px;
+  --width-conversation: 300px;
+  --width-details: 280px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   color-scheme: dark;
@@ -43,5 +94,5 @@ body {
 }
 
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentBlue focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accentBlue focus-visible:ring-offset-2 focus-visible:ring-offset-base;
 }

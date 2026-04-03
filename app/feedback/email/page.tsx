@@ -24,7 +24,7 @@ function FeedbackEmailInner() {
           {!compact ? (
             <aside className="hidden w-[170px] shrink-0 border-l border-border bg-panel xl:block">
               <div className="flex items-center gap-2 border-b border-border px-3 py-3">
-                <div className="h-5 w-5 rounded-full bg-gradient-to-br from-pink-500 to-violet-500" />
+                <div className="h-5 w-5 rounded-full bg-linear-to-br from-pink-500 to-violet-500" />
                 <span className="truncate text-[11px] font-medium text-primaryText">David Lee</span>
               </div>
               <div className="space-y-3 p-3">
@@ -36,7 +36,7 @@ function FeedbackEmailInner() {
                     }`}
                   >
                     {message.type === "image" ? (
-                      <div className="h-[72px] rounded-lg bg-gradient-to-br from-slate-700 via-slate-600 to-slate-800" />
+                      <div className="h-[72px] rounded-lg bg-linear-to-br from-slate-700 via-slate-600 to-slate-800" />
                     ) : (
                       <p>{message.text?.slice(0, 72)}...</p>
                     )}

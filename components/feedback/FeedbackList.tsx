@@ -31,10 +31,10 @@ export default function FeedbackList({ items, title = "Feedback", childHref }: F
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-base font-medium text-primaryText">{title}</h1>
           <div className="flex items-center gap-2">
-            <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
+            <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
               <Search className="h-4 w-4" />
             </Button>
-            <Button isIconOnly variant="light" className="h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
+            <Button isIconOnly variant="ghost" className="border-none h-8 min-w-8 text-mutedText hover:bg-transparent hover:text-primaryText">
               <ChevronsUpDown className="h-4 w-4" />
             </Button>
           </div>
