@@ -1,5 +1,6 @@
 "use client"
 
+import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import ExpandedMenu from "@/components/layout/ExpandedMenu"
 import MobileNav from "@/components/layout/MobileNav"
@@ -7,7 +8,7 @@ import Sidebar from "@/components/layout/Sidebar"
 import FeedbackList from "@/components/feedback/FeedbackList"
 import { feedbackItems, messages } from "@/lib/data"
 
-export default function FeedbackEmailPage() {
+function FeedbackEmailInner() {
   const searchParams = useSearchParams()
   const compact = searchParams.get("compact") === "1"
 
@@ -49,5 +50,13 @@ export default function FeedbackEmailPage() {
       </div>
       <MobileNav />
     </div>
+  )
+}
+
+export default function FeedbackEmailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-base text-primaryText p-4">Loading...</div>}>
+      <FeedbackEmailInner />
+    </Suspense>
   )
 }

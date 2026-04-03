@@ -49,6 +49,7 @@ const config: Config = {
     }
   },
   plugins: [
+    // @ts-ignore - plugin type mismatch
     heroui({
       themes: {
         dark: {
